@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=1in}
+\title{Hall Effect Virtual Laboratory: Mathematical Model}
+\author{Nabin Pandey}
+\begin{document}
+\maketitle
+\section{Hall bar geometry and sign}
+Conventional current is along $x$, the magnetic field is along $z$, and the voltage meter measures $V_H=V(-y)-V(+y)=E_y w$. For one carrier with signed charge $q$, number density $N$, and positive mobility $\mu$,
+\begin{align}
+\mathbf F &= q(\mathbf E+\mathbf v\times\mathbf B),\\
+J_x &= Nqv_x=\frac{I}{wt}, & E_y &= v_x B_z,\\
+R_H &= \frac{E_y}{J_xB_z}=\frac{1}{Nq}, &
+V_H &= \frac{R_H I B_z}{t},\\
+\rho_0 &= \frac{1}{Ne\mu}=\frac{V_{xx}(B=0)}{I}\frac{wt}{L}, &
+\mu_H &= \frac{|R_H|}{\rho_0}.
+\end{align}
+Here $t$, $w$, and $L$ denote thickness, width, and longitudinal contact spacing; $e=1.602176634\times10^{-19}\,\mathrm C$.
+\section{Two carriers}
+Write the conductivity tensor as
+\begin{align}
+\sigma_{xx}&=e\left[\frac{n\mu_n}{1+(\mu_n B)^2}+\frac{p\mu_p}{1+ (\mu_p B)^2}\right],\\
+\sigma_{xy}&=eB\left[\frac{p\mu_p^2}{1+(\mu_p B)^2}-\frac{n\mu_n^2}{1+(\mu_n B)^2}\right],\\
+\boldsymbol\sigma&=\begin{pmatrix}\sigma_{xx}&\sigma_{xy}\\-\sigma_{xy}&\sigma_{xx}\end{pmatrix},\qquad
+\boldsymbol\rho=\boldsymbol\sigma^{-1},\\
+\rho_{xx}&=\frac{\sigma_{xx}}{\sigma_{xx}^2+\sigma_{xy}^2},\quad
+\rho_{yx}=\frac{\sigma_{xy}}{\sigma_{xx}^2+\sigma_{xy}^2},\\
+V_H&=\rho_{yx}I/t,\qquad V_{xx}=\rho_{xx}IL/(wt),\\
+R_H(0)&=\lim_{B\to0}\frac{\rho_{yx}}{B}=\frac{p\mu_p^2-n\mu_n^2}{e(p\mu_p+n\mu_n)^2}.
+\end{align}
+A single-carrier interpretation of a mixed-carrier fit is apparent rather than a determination of separate densities and mobilities.
+\section{Measurements and inference}
+The sampled transverse meter reading is
+\[
+V_{\rm raw}(I,B)=V_H(I,B)+\alpha V_{xx}(I,B)+V_{\rm off}+\epsilon,
+\qquad \epsilon\sim\mathcal N(0,\sigma_V^2),
+\]
+rounded to $1\,\mathrm{\mu V}$; $\alpha$ is contact misalignment expressed as a fraction.
+\begin{align}
+V_{H,\rm est}&=\frac{V_{++}-V_{+-}-V_{-+}+V_{--}}{4},\\
+V_{H,B\rm rev}&=\frac{V_{++}-V_{+-}}{2},\\
+\rho_{0,\rm est}&=\frac{V_{xx}(+I,0)-V_{xx}(-I,0)}{2I}\frac{wt}{L}.
+\end{align}
+For $m\geq3$ readings with nonzero field variance, ordinary least squares fits $V_H=a+bB$:
+\begin{align}
+b&=\frac{\sum_i(B_i-\bar B)(V_i-\bar V)}{\sum_i(B_i-\bar B)^2},\quad a=\bar V-b\bar B,\\
+\mathrm{SE}(b)&=\sqrt{\frac{\sum_i(V_i-a-bB_i)^2}{(m-2)\sum_i(B_i-\bar B)^2}},\\
+R_{H,\rm est}&=tb/I,\quad \mathrm{CI}_{95\%}(R_H)=\frac{t}{I}\left[b\pm t_{0.975,m-2}\mathrm{SE}(b)\right],\\
+N_{\rm est}&=\frac1{e|R_{H,\rm est}|},\qquad \mu_{H,\rm est}=\frac{|R_{H,\rm est}|}{\rho_{0,\rm est}}.
+\end{align}
+The interval is conditional on the regression model and ignores calibration and geometry uncertainties; a coefficient interval spanning zero makes single-carrier density inference unresolved.
+\end{document}
